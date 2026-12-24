@@ -17,3 +17,18 @@
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 })();
+(function () {
+  var b = document.getElementById("tema"), h = document.documentElement;
+  if (!b) return;
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  function oscuro() { var t = h.getAttribute("data-theme"); return t ? t === "dark" : mq.matches; }
+  function pinta() { b.textContent = oscuro() ? "☀ Modo claro" : "☾ Modo oscuro"; b.setAttribute("aria-label", oscuro() ? "Cambiar a modo claro" : "Cambiar a modo oscuro"); }
+  b.hidden = false; pinta();
+  b.addEventListener("click", function () {
+    var nuevo = oscuro() ? "claro" : "oscuro";
+    h.setAttribute("data-theme", nuevo === "claro" ? "light" : "dark");
+    try { localStorage.setItem("tema", nuevo); } catch (e) {}
+    pinta();
+  });
+  if (mq.addEventListener) mq.addEventListener("change", pinta);
+})();
